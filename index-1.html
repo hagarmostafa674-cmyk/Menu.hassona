@@ -1,0 +1,775 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>منيو مطعم حسونة</title>  
+    <link rel="icon" href="https://i.ibb.co/pjR2T8MD/IMG-20260313-WA0055.jpg" type="image/jpeg">  
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  <script>  
+    tailwind.config = {  
+        theme: {  
+            extend: {  
+                colors: {  
+                    'brand-brown': '#4A2C1A',  
+                    'brand-beige': '#F5E2C4',  
+                    'brand-black': '#222222',  
+                },  
+                fontFamily: {  
+                    sans: ['Almarai', 'sans-serif'],  
+                }  
+            }  
+        }  
+    }  
+</script>  
+<style>  
+    body {  
+        background-color: #F5E2C4;  
+        color: #222222;  
+        font-family: 'Almarai', sans-serif;  
+        scroll-behavior: smooth;  
+    }  
+    .food-card { transition: all 0.3s ease; height: 100%; display: flex; flex-direction: column; background: white; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }  
+    .food-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }  
+    .category-card { transition: all 0.3s ease; border: 2px solid rgba(74, 44, 26, 0.1); border-radius: 1rem; overflow: hidden; background: white; }  
+    .category-card:hover { transform: translateY(-5px); border-color: #4A2C1A; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }  
+    .hide-scrollbar::-webkit-scrollbar { display: none; }  
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }  
+    .fade-in { animation: fadeIn 0.4s ease-in-out; }  
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }  
+</style>
+
+</head>  
+<body class="antialiased pb-20">  <!-- Header -->  
+<header class="bg-brand-brown text-white shadow-md sticky top-0 z-50">  
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">  
+        <div class="flex items-center gap-3 cursor-pointer" onclick="showHome()">  
+            <div class="w-12 h-12 bg-white rounded-full overflow-hidden border-2 border-brand-beige">  
+                <img src="https://i.ibb.co/pjR2T8MD/IMG-20260313-WA0055.jpg" alt="لوجو" class="w-full h-full object-cover">  
+            </div>  
+            <h1 class="text-xl md:text-2xl font-extrabold text-brand-beige">مطعم حسونة</h1>  
+        </div>  
+        <a href="https://wa.me/201020808034" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full flex items-center gap-2 shadow-lg transition-transform hover:scale-105">  
+            <i class="fab fa-whatsapp text-xl"></i>  
+            <span class="hidden sm:inline">اطلب الآن</span>  
+        </a>  
+    </div>  
+</header>
+
+</section>
+  <div class="bg-brand-brown shadow-md mt-2">
+        <div class="container mx-auto px-4">  
+            <ul class="flex overflow-x-auto hide-scrollbar py-3 gap-6 text-brand-beige font-bold whitespace-nowrap text-sm">  
+                <li><button onclick="showHome()"><i class="fas fa-home"></i> الرئيسية</button></li>  
+                <li><button onclick="openCategory('pizza')">البيتزا</button></li>  
+                <li><button onclick="openCategory('burger')">البرجر</button></li>  
+                <li><button onclick="openCategory('meal')">الوجبات</button></li>  
+                <li><button onclick="openCategory('crepe')">الكريب</button></li>  
+                <li><button onclick="openCategory('sandwich')">ساندويتش</button></li>  
+                <li><button onclick="openCategory('other')">أصناف أخرى</button></li> 
+<li><button onclick="openCategory('extras')">الإضافات</button></li> 
+            </ul>  
+        </div>  
+    </div>  
+</header>  
+
+<!-- الصفحة الرئيسية -->  
+<main id="home-view" class="fade-in">  
+    <section class="container mx-auto px-4 pt-6 flex justify-center">  
+        <div class="rounded-2xl overflow-hidden shadow-xl w-full max-w-5xl bg-white border border-brand-brown/10">  
+            <img src="https://i.ibb.co/B2FQ8m2H/I-want-a-banner-design-for-the-homepage-of-a-pizza-delpmaspu-1-png.jpg" alt="مطعم حسونة" class="w-full h-auto max-h-[450px] object-contain mx-auto">  
+        </div>  
+    </section>  
+
+    <section class="container mx-auto px-4 py-8 text-center">  
+        <h2 class="text-3xl font-black text-brand-brown mb-2">منيو مطعم حسونة</h2>  
+        <p class="text-gray-600 font-bold">اصل الطعم المصري بأفضل مذاق وأعلى جودة </p>  
+    </section>  
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">  
+<div onclick="openCategory('pizza')" class="category-card shadow-lg rounded-2xl overflow-hidden" cursor-pointer flex flex-col">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591" class="h-32 object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">البيتزا</div>
+</div><div onclick="openCategory('burger')" class="category-card cursor-pointer flex flex-col">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="h-32 object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">البرجر</div>
+</div><div onclick="openCategory('meal')" class="category-card cursor-pointer flex flex-col">
+<img src="https://i.ibb.co/MyVxqL3Y/2k-delpmaspu-2.jpg" class="h-40 w-full object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">الوجبات</div>
+
+</div><div onclick="openCategory('sandwich')" class="category-card cursor-pointer flex flex-col">
+<img src="https://i.ibb.co/1JQ5pq4M/2k-delpmaspu-2.jpg" class="h-40 w-full object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">ساندويتش</div>
+</div><div onclick="openCategory('extras')" class="category-card cursor-pointer flex flex-col">
+<img src="https://i.ibb.co/RpZBGpCf/2k-delpmaspu-3.jpg" class="h-32 object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">الإضافات</div>
+</div><div onclick="openCategory('other')" class="category-card cursor-pointer flex flex-col">
+<img src="https://i.ibb.co/Ps0JkTBz/114c0b55ee.jpg" class="h-32 object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">أصناف أخرى</div>
+</div><div onclick="openCategory('offers')" class="category-card cursor-pointer flex flex-col">
+<img src="https://i.ibb.co/5gCmVTTS/2k-delpmaspu.jpg" class="h-32 object-cover">
+<div class="p-3 bg-brand-brown text-center text-brand-beige font-bold">العروض</div>
+</div></div></section>
+</div>
+</div>
+</div>
+        </div>  
+    </section>  
+</main>  
+
+<!-- واجهة التفاصيل -->  
+<main id="category-view" class="container mx-auto px-4 py-8 hidden fade-in">  
+    <button onclick="showHome()" class="mb-6 bg-white text-brand-brown border-2 border-brand-brown font-bold py-2 px-6 rounded-full flex items-center gap-2 hover:bg-brand-brown hover:text-white transition-all shadow-sm">  
+        <i class="fas fa-arrow-right"></i><span>رجوع للرئيسية</span>  
+    </button>  
+
+    <!-- ================= قسم البيتزا (تعديل نهائي وحرفي) ================= -->  
+    <section id="pizza" class="menu-section hidden">  
+        <h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-4 text-center shadow-lg uppercase italic">Pizza Selection</h2>  
+        <div class="bg-yellow-100 border-2 border-yellow-300 p-4 rounded-xl mb-8 text-center font-bold text-brand-brown">  
+            حشو أطراف: L (65 ج) | m (50 ج)  
+        </div>  
+
+        <div class="space-y-12">  
+            <!-- كلاسيك وأجبان -->  
+            <h3 class="text-2xl font-black mb-6 text-brand-brown border-r-8 border-brand-brown pr-4">كلاسيك وأجبان</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">  
+                <div class="food-card">  
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover" alt="بيتزا مارجريتا">  
+                    <div class="p-4"><h4 class="font-bold text-lg">مارجريتا</h4><p class="text-xs text-gray-500 mb-2">صوص طماطم-موتزريلا</p>  
+                    <div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 rounded"><div>S: 90</div><div>M: 120</div><div>L: 145</div></div></div>  
+                </div>  
+                <div class="food-card">  
+                    <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover" alt="بيتزا خضراوات">  
+                    <div class="p-4"><h4 class="font-bold text-lg">خضراوات</h4><p class="text-xs text-gray-500 mb-2">طماطم-موتزريلا-فلفل-زيتون</p>  
+                    <div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 rounded"><div>S: 90</div><div>M: 120</div><div>L: 150</div></div></div>  
+                </div>  
+                <div class="food-card">  
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover" alt="بيتزا ميكس تشيز">  
+                    <div class="p-4"><h4 class="font-bold text-lg">ميكس تشيز</h4><p class="text-xs text-gray-500 mb-2">موتزريلا-رومي-كيري</p>  
+                    <div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 rounded"><div>S: 95</div><div>M: 140</div><div>L: 170</div></div></div>  
+                </div>  
+                <div class="food-card">  
+                    <img src="https://i.ibb.co/ymNLrt2t/b5ea1b91ee.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md">  
+                    <div class="p-4"><h4 class="font-bold text-lg">مشروم</h4><p class="text-xs text-gray-500 mb-2">موتزريلا-زيتون-مشروم</p>  
+                    <div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 rounded"><div>S: 100</div><div>M: 145</div><div>L: 175</div></div></div>  
+                </div>  
+            </div>  
+
+            <!-- الفراخ -->  
+            <h3 class="text-2xl font-black mb-6 text-brand-brown border-r-8 border-brand-brown pr-4">بيتزا الفراخ</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">  
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover">  
+                <div class="p-4"><h4 class="font-bold">شاورما فراخ / استربس</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded"><div>S: 110</div><div>M: 150</div><div>L: 190</div></div></div></div>  
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover">  
+                <div class="p-4"><h4 class="font-bold">تشيكن باربكيو / رانش</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded"><div>S: 110</div><div>M: 155</div><div>L: 195</div></div></div></div>  
+                <div class="food-card"><img src="https://i.ibb.co/9HfHm1m2/c873f8157c.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md">
+                <div class="p-4"><h4 class="font-bold text-center">فاهيتا فراخ</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded"><div>S: 115</div><div>M: 160</div><div>L: 200</div></div></div></div>  
+                <div class="food-card bg-red-50 border-red-200 border-2 relative">  
+                    <img src="https://i.ibb.co/v4XRyDSn/27eade8726.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md"> 
+                    <div class="p-4"><h4 class="font-bold text-red-600">سوبريم / جوليان / كرانشي</h4>
+                    <div class="bg-white rounded-lg p-2 flex justify-around items-center shadow-sm border border-red-100 my-3">
+        <div class="flex flex-col items-center">
+            <span class="text-xs text-gray-500">S: 120</span>
+        </div>
+        <div class="flex flex-col items-center">
+            <span class="text-xs text-gray-500">M: 160</span>
+        </div>
+        <div class="flex flex-col items-center">
+            <span class="text-xs text-gray-500">L: 200</span>
+        </div>
+    </div>
+
+</div>
+                
+
+  <div class="card bg-red-50 border-red-200 border-2 rounded-lg overflow-hidden">
+
+    <img src="https://i.ibb.co/7NnpSsw7/images.jpg"
+    class="w-full h-48 object-cover">
+
+    <div class="p-4 text-center">
+      <h4 class="font-bold text-red-600">بيتزا ميكس فراخ</h4>
+
+      <div class="flex justify-between mt-2 bg-white p-2 rounded">
+        <span>S: 120</span>
+        <span>M: 160</span>
+        <span>L: 200</span>
+      </div>
+</div></div></div>  
+    </div>
+
+  </div>
+
+</div>
+
+            <!-- اللحوم -->  
+            <h3 class="text-2xl font-black mb-6 text-brand-brown border-r-8 border-brand-brown pr-4">بيتزا اللحوم</h3>  
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center text-center">  
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover"><div class="p-4"><h4 class="font-bold">كرات لحم / سجق / دوج</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded"><div>S: 100</div><div>M: 150</div><div>L: 190</div></div></div></div>  
+                <div class="food-card border-brand-brown border-2"><img src="https://i.ibb.co/LzjbJXMM/2k-delpmaspu-1.jpg" class="h-44 object-cover"><div class="p-4"><h4 class="font-bold text-center">بسطرمه</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded text-center"><div>S: 125</div><div>M: 160</div><div>L: 200</div></div></div></div>  
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover"><div class="p-4"><h4 class="font-bold text-center text-center">بيبروني</h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded text-center text-center text-center"><div>S: 120</div><div>M: 160</div><div>L: 200</div></div></div></div>  
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=600&q=80" class="h-44 object-cover"><div class="p-4 text-center text-center text-center"><h4 class="font-bold">تونه قطع </h4><div class="grid grid-cols-3 gap-1 font-bold text-[11px] bg-brand-beige/30 p-2 mt-2 rounded text-center"><div>S: 110</div><div>M: 160</div><div>L: 200</div></div></div></div>  
+            </div>  
+        </div>  
+    </section>  
+
+    <!-- قسم البرجر (قفل نهائي) -->  
+   <section id="burger" class="menu-section hidden">
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 text-center shadow-lg">البرجر</h2>
+
+<!-- Beef Burger -->
+<h3 class="text-2xl font-black mb-6 text-brand-brown border-r-8 border-brand-brown pr-4">Beef Burger</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold text-lg">كلاسيك برجر</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>سينجل 95</div>
+<div>دابل 145</div>
+<div>الوحش 180</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://i.ibb.co/3ys89S4Q/32d7897ba3.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md">
+<div class="p-4 text-center">
+<h4 class="font-bold text-lg">هالبينو برجر</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>سينجل 105</div>
+<div>دابل 150</div>
+<div>الوحش 195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold text-lg">رانشي برجر</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>سينجل 105</div>
+<div>دابل 155</div>
+<div>الوحش 195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold text-lg">تشيز برجر</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>سينجل 115</div>
+<div>دابل 160</div>
+<div>الوحش 200</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold text-lg">برجر مدخن</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>سينجل 115</div>
+<div>دابل 160</div>
+<div>الوحش 200</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Crispy Burger -->
+<h3 class="text-2xl font-black mb-6 text-red-600 border-r-8 border-red-600 pr-4">Crispy Burger</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="food-card">
+<img src="https://i.ibb.co/prP0pF4Z/2eac1e6d15.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md">
+<div class="p-4 text-center">
+<h4 class="font-bold">كلاسيك تشيكن</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>95</div>
+<div>145</div>
+<div>180</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://i.ibb.co/JR4HzYMn/01f7c95c34.jpg" 
+class="w-full h-48 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold">هالبينو تشيكن</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>105</div>
+<div>155</div>
+<div>195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold">رانشي كرانشي</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>105</div>
+<div>155</div>
+<div>195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://i.ibb.co/MxT2hyYt/14f6ea124e.jpg"
+alt="وجبة"
+class="w-full h-48 object-cover rounded-lg shadow-md">>
+<div class="p-4 text-center">
+<h4 class="font-bold">تشيز تشيكن</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>110</div>
+<div>160</div>
+<div>200</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086" class="h-44 object-cover">
+<div class="p-4 text-center">
+<h4 class="font-bold">تشيكن بوم</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>105</div>
+<div>155</div>
+<div>195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://i.ibb.co/twvTQb0k/bd2bc81686.jpg"
+alt="برجر"
+class="w-full h-48 object-cover rounded-lg shadow-md">
+<div class="p-4 text-center">
+<h4 class="font-bold">تشيكن بافلو</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>105</div>
+<div>155</div>
+<div>195</div>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://i.ibb.co/q33L21Xd/512378a8ce.jpg"
+alt="تشيكن برجر"
+class="w-full h-48 object-cover rounded-lg">
+<div class="p-4 text-center">
+<h4 class="font-bold">تشيكن واو</h4>
+<div class="grid grid-cols-3 gap-1 font-bold text-sm bg-brand-beige/30 p-2 rounded mt-2">
+<div>105</div>
+<div>155</div>
+<div>195</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+<section id="meal" class="menu-section hidden">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="food-card text-center">
+<h3 class="font-bold text-lg">بوكس ميل</h3>
+<p class="text-sm mt-1">3 قطع من الكريسبي المقرمشة مع الخبز والبطاطس والكاتشب والمايونيز</p>
+<p class="text-brand-brown font-black mt-2">115 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">دينر بوكس</h3>
+<p class="text-sm mt-1">6 قطع من الكريسبي المقرمشة مع الخبز والبطاطس والكاتشب والمايونيز</p>
+<p class="text-brand-brown font-black mt-2">220 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">دايت بوكس</h3>
+<p class="text-sm mt-1">9 قطع من الكريسبي المقرمشة مع الخبز والبطاطس والكاتشب والمايونيز</p>
+<p class="text-brand-brown font-black mt-2">350 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">فاميلي ميل بوكس</h3>
+<p class="text-sm mt-1">12 قطعة كريسبي أو استربس + أرز بسمتي + بطاطس + كاتشب ومايونيز + خبز + مشروب</p>
+<p class="text-brand-brown font-black mt-2">480 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">سوبر فاميلي ميل</h3>
+<p class="text-sm mt-1">20 قطعة كريسبي أو استربس + أرز بسمتي + بطاطس + كاتشب + مايونيز + خبز + مشروب</p>
+<p class="text-brand-brown font-black mt-2">800 ج</p>
+</div></div>
+
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 text-center shadow-lg">
+وجبات البسمتي
+</h2>
+
+<p class="text-center font-bold text-lg mb-6">
+بسمتي متاح مع (فراخ / كريسبي / سماش برجر)
+</p>
+
+<div class="bg-white p-6 rounded-xl shadow-lg">
+
+<div class="flex justify-between border-b py-3 text-lg font-bold">
+<span>بسمتي سادة</span>
+<span class="text-green-600">40 ج</span>
+</div>
+
+<div class="flex justify-between border-b py-3 text-lg font-bold">
+<span>بسمتي باربكيو</span>
+<span class="text-green-600">100 ج</span>
+</div>
+
+<div class="flex justify-between border-b py-3 text-lg font-bold">
+<span>بسمتي رانش</span>
+<span class="text-green-600">100 ج</span>
+</div>
+
+<div class="flex justify-between border-b py-3 text-lg font-bold">
+<span>بسمتي هالبينو</span>
+<span class="text-green-600">110 ج</span>
+</div>
+
+<div class="flex justify-between border-b py-3 text-lg font-bold">
+<span>بسمتي شيدر</span>
+<span class="text-green-600">110 ج</span>
+</div>
+
+<div class="flex justify-between py-3 text-lg font-bold">
+<span>بسمتي حسوونه</span>
+<span class="text-green-600">110 ج</span>
+</div>
+
+</div>
+
+
+</section>
+
+    <!-- ================= قسم الساندويتشات (تحديث حرفي) ================= -->  
+   <section id="sandwich" class="menu-section hidden">
+
+<img src="https://i.ibb.co/1JQ5pq4M/2k-delpmaspu-2.jpg" alt="ساندويتشات" class="w-full h-48 object-cover rounded-2xl shadow-lg mb-6">
+
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 text-center shadow-lg">
+ساندويتشات
+</h2>
+
+            <div class="bg-brand-brown p-4 text-brand-beige text-center font-black text-2xl italic">حواوشي اسكندراني موتزريلا 🍕</div>  
+            <div class="p-6 overflow-x-auto text-center">  
+                <table class="w-full text-center border-collapse">  
+                    <thead><tr class="bg-brand-beige/50 text-brand-brown font-black"><th class="p-4">الصنف</th><th class="p-4">كبير (L)</th><th class="p-4">وسط (M)</th><th class="p-4">صغير (S)</th></tr></thead>  
+                    <tbody class="text-xl font-bold divide-y italic text-center">  
+                        <tr><td class="p-4">لحمه</td><td class="p-4 text-green-600">180</td><td class="p-4 text-green-600">150</td><td class="p-4 text-green-600">100</td></tr>  
+                        <tr><td class="p-4">فراخ</td><td class="p-4 text-green-600">180</td><td class="p-4 text-green-600">150</td><td class="p-4 text-green-600">100</td></tr>  
+                    </tbody>  
+                </table>  
+            </div>  
+        </div>  
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center text-center"><div class="bg-white p-6 rounded-2xl shadow flex justify-between items-center font-bold text-xl"><span>شاورما سوري</span><span> ج</span></div><div class="bg-white p-6 rounded-2xl shadow flex justify-between items-center font-bold text-xl"><span>كبدة إسكندراني</span><span> ج</span></div></div>  
+    </section>  
+
+    <!-- ================= قسم الأصناف الأخرى (المحدث) ================= -->  
+    <section id="other" class="menu-section hidden">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="food-card text-center">
+<h3 class="font-bold text-lg">باكت بطاطس بالتوابل</h3>
+<p class="text-brand-brown font-black mt-2">40 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">باكت بطاطس بالشيدر</h3>
+<p class="text-brand-brown font-black mt-2">60 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">باكت بطاطس رانش</h3>
+<p class="text-brand-brown font-black mt-2">60 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">بطاطس بقطع سماش برجر</h3>
+<p class="text-brand-brown font-black mt-2">80 ج</p>
+</div><div class="food-card text-center">
+<h3 class="font-bold text-lg">بطاطس بقطع تشيكن كريسبي</h3>
+<p class="text-brand-brown font-black mt-2">80 ج</p>
+</div></div>
+
+
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 text-center shadow-lg">
+أصناف أخرى
+</h2>
+
+<!-- نجرسكوا -->
+
+<h3 class="text-2xl font-bold mb-4 text-center">
+نجرسكوا (New)
+</h3>
+
+<div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+
+<table class="w-full text-lg font-bold text-center">
+
+<tr class="border-b">
+<th>الصنف</th>
+<th>M</th>
+<th>L</th>
+</tr>
+
+<tr class="border-b">
+<td>شاورما فراخ</td>
+<td class="text-green-600">110</td>
+<td class="text-green-600">160</td>
+</tr>
+
+<tr class="border-b">
+<td>استربس</td>
+<td class="text-green-600">110</td>
+<td class="text-green-600">160</td>
+</tr>
+
+<tr class="border-b">
+<td>سجق</td>
+<td class="text-green-600">110</td>
+<td class="text-green-600">160</td>
+</tr>
+
+<tr>
+<td>ميكس فراخ</td>
+<td class="text-green-600">120</td>
+<td class="text-green-600">170</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ماك اند تشيز -->
+
+<h3 class="text-2xl font-bold mb-4 text-center">
+ماك اند تشيز (New)
+</h3>
+
+<div class="bg-white p-6 rounded-xl shadow-lg space-y-4">
+
+<div class="flex justify-between border-b pb-2 text-lg font-bold">
+<span>ميكس جبن</span>
+<span class="text-green-600">130 ج</span>
+</div>
+
+<div class="flex justify-between border-b pb-2 text-lg font-bold">
+<span>كريسبي رانش</span>
+<span class="text-green-600">130 ج</span>
+</div>
+
+<div class="flex justify-between border-b pb-2 text-lg font-bold">
+<span>سماش برجر</span>
+<span class="text-green-600">130 ج</span>
+</div>
+
+<div class="flex justify-between text-lg font-bold">
+<span>سلامي</span>
+<span class="text-green-600">140 ج</span>
+</div>
+
+</div>
+</section>
+    <section id="crepe" class="menu-section hidden">
+
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 shadow-lg text-center">
+الكريب
+</h2>
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden max-w-3xl mx-auto">
+
+<table class="w-full text-center border-collapse">
+
+<thead class="bg-brand-beige text-brand-brown font-black text-lg">
+<tr>
+<th class="p-4">الصنف</th>
+<th class="p-4">M</th>
+<th class="p-4">L</th>
+</tr>
+</thead>
+
+<tbody class="text-lg font-bold divide-y">
+
+<tr>
+<td class="p-4">بطاطس</td>
+<td class="p-4 text-green-600">50</td>
+<td class="p-4 text-green-600">70</td>
+</tr>
+
+<tr>
+<td class="p-4">فراخ</td>
+<td class="p-4 text-green-600">90</td>
+<td class="p-4 text-green-600">110</td>
+</tr>
+
+<tr>
+<td class="p-4">استربس</td>
+<td class="p-4 text-green-600">90</td>
+<td class="p-4 text-green-600">110</td>
+</tr>
+
+<tr>
+<td class="p-4">زينجر</td>
+<td class="p-4 text-green-600">90</td>
+<td class="p-4 text-green-600">110</td>
+</tr>
+
+<tr>
+<td class="p-4">فاهيتا فراخ</td>
+<td class="p-4 text-green-600">85</td>
+<td class="p-4 text-green-600">110</td>
+</tr>
+
+<tr>
+<td class="p-4">تشيكن رانش</td>
+<td class="p-4 text-green-600">100</td>
+<td class="p-4 text-green-600">120</td>
+</tr>
+
+<tr>
+<td class="p-4">تشيكن باربكيو</td>
+<td class="p-4 text-green-600">100</td>
+<td class="p-4 text-green-600">120</td>
+</tr>
+
+<tr>
+<td class="p-4">سوبر كرانشي</td>
+<td class="p-4 text-green-600">100</td>
+<td class="p-4 text-green-600">110</td>
+</tr>
+
+<tr>
+<td class="p-4">ميكس فراخ</td>
+<td class="p-4 text-green-600">100</td>
+<td class="p-4 text-green-600">120</td>
+</tr>
+
+<tr>
+<td class="p-4">ميكس لحوم</td>
+<td class="p-4 text-green-600">100</td>
+<td class="p-4 text-green-600">120</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</section>
+<section id="extras" class="menu-section hidden">
+
+<h2 class="text-3xl font-black bg-brand-brown text-brand-beige p-5 rounded-2xl mb-8 text-center shadow-lg">
+الإضافات
+</h2>
+
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden max-w-3xl mx-auto">
+
+<!-- صورة رئيسية -->
+<a href="https://ibb.co/Y7Yy47tm"><img src="https://i.ibb.co/RpZBGpCf/2k-delpmaspu-3.jpg" alt="2k-delpmaspu-3" border="0"></a>
+
+<div class="p-6">
+
+<table class="w-full text-center border-collapse">
+
+<thead class="bg-brand-beige text-brand-brown font-black">
+<tr>
+<th class="p-4">الصنف</th>
+<th class="p-4">السعر</th>
+</tr>
+</thead>
+
+<tbody class="text-xl font-bold divide-y">
+
+<tr>
+<td class="p-4">موتزريلا ستيكس</td>
+<td class="p-4 text-green-600">30 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">كول سلو</td>
+<td class="p-4 text-green-600">30 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">تومية</td>
+<td class="p-4 text-green-600">20 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">صوص شيدر</td>
+<td class="p-4 text-green-600">25 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">صوص رانش</td>
+<td class="p-4 text-green-600">25 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">صوص باربكيو</td>
+<td class="p-4 text-green-600">25 ج</td>
+</tr>
+
+<tr>
+<td class="p-4">فلفل هالبينو</td>
+<td class="p-4 text-green-600">20 ج</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+</main>  
+
+<!-- Footer -->  
+<footer class="bg-brand-brown text-brand-beige mt-20 py-10 text-center border-t-8 border-brand-beige">  
+    <div class="container mx-auto px-4">  
+        <h2 class="text-3xl font-black mb-4 text-center">مطعم حسونة</h2>  
+        <p class="text-lg opacity-80 italic text-center text-center text-center text-center"><i class="fas fa-map-marker-alt"></i> أسوان - دراو - شارع العروبة (بجوار المعرض القديم)</p>  
+        <p class="mt-4 text-2xl font-black tracking-widest text-center text-center text-center" dir="ltr">01020808034</p>  
+        <div class="mt-10 pt-6 border-t border-white/10 text-center">  
+            <p class="text-sm opacity-50 mb-3 text-center">جميع الحقوق محفوظة لمطعم حسونة © 2024</p>  
+            <p class="text-lg font-black italic text-center text-center">تصميم وتطوير: <a href="https://www.facebook.com/share/1FHyAxvnTb/" target="_blank" class="text-yellow-500 hover:text-white transition-colors underline decoration-yellow-500/30 underline-offset-4 text-center">فانتازيا</a></p>  
+        </div>  
+    </div>  
+</footer>  
+
+<script>  
+    function showHome() {  
+        document.getElementById('home-view').classList.remove('hidden');  
+        document.getElementById('category-view').classList.add('hidden');  
+        window.scrollTo({ top: 0, behavior: 'smooth' });  
+    }  
+    function openCategory(categoryId) {  
+        const home = document.getElementById('home-view');  
+        const categoryView = document.getElementById('category-view');  
+        const target = document.getElementById(categoryId);  
+        if (!home || !categoryView) return;  
+        home.classList.add('hidden');  
+        categoryView.classList.remove('hidden');  
+        document.querySelectorAll('.menu-section').forEach(sec => sec.classList.add('hidden'));  
+        if (target) { target.classList.remove('hidden'); }  
+        window.scrollTo({ top: 0, behavior: 'smooth' });  
+    }  
+</script>
+
+</body>  
+</html>
